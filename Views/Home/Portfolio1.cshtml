@@ -1,43 +1,44 @@
+@model MVC.Models.PortfolioModel
+
 @{
-    ViewData["Title"] = "Portfolio";
+    ViewData["Title"] = "Portfolio 1";
     Layout = null;
 }
-
-@model MVC.Models.PortfolioModel
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"]</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Portfolio.styles.css" asp-append-version="true" />
-    <link />
 </head>
 <body style="margin: 0; background: linear-gradient(to right, #6079e6, #8857b9); min-height: 100vh; padding: 50px;">
     <div class="container bg-white p-5 p-md-5 my-4 rounded shadow">
-    
-        <h1>@Model.FullName</h1>
-        <h3>@Model.DegreeProgram</h3>
+        <h1>@Model?.FullName</h1>
+        <h3>@Model?.DegreeProgram</h3>
 
-        <hr>
+        <hr />
 
         <h2>About Me</h2>
-        <p>@Model.Description</p>
+        <p>@Model?.Description</p>
 
         <h2>Skills</h2>
         <ul class="row row-cols-1 row-cols-sm-2 g-2">
-            @foreach(var skill in Model.Skills)
+            @if (Model?.Skills != null)
             {
-                <li>@skill</li>
+            @foreach (var skill in Model.Skills)
+                {
+            <li>@skill</li>
+                }
             }
         </ul>
 
-        <a asp-action="index" class="btn btn-primary">Back to Home</a>
+        <a asp-action="Index" class="btn btn-primary">Back to Home</a>
+        <a asp-action="Portfolio2" class="btn btn-primary">View Portfolio 2</a>
     </div>
 </body>
 </html>
-
